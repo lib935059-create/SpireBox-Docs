@@ -4,15 +4,32 @@
 
 **《杀戮尖塔2》安卓 AI 爬塔工具箱 · 独立教程仓库**
 
-![Version](https://img.shields.io/badge/version-v1.3.7--beta-blue)
+![Android](https://img.shields.io/badge/Android-v2.1.2-blue)
+![Termux](https://img.shields.io/badge/Termux-v1.3.7--beta-orange)
 ![Platform](https://img.shields.io/badge/platform-Android%20ARM64-green)
-![Runtime](https://img.shields.io/badge/runtime-Termux-orange)
+
 
 一键部署 · 自动唤醒 · 空闲释放模型 · 本地推理
 
 </div>
 
 > 此仓库仅用于阅读安装教程、使用指南及排障说明，不提供程序脚本、模型、APK 或游戏文件。安卓版源码、下载、版本更新与问题反馈请前往 [SpireBox](https://github.com/lib935059-create/SpireBox)。
+
+## 安卓独立版下载（v2.1.2 · 首选）
+
+**[⬇ 下载 SpireBox-2.1.2-arm64.apk（92.1 MB）](https://github.com/lib935059-create/SpireBox/releases/download/android-v2.1.2/SpireBox-2.1.2-arm64.apk)** ｜ [版本发布页 / Assets](https://github.com/lib935059-create/SpireBox/releases/tag/android-v2.1.2)
+
+适用于 Android 9+、ARM64 手机，无需 Termux、Root 或付费 API。当前为独立测试版。
+
+1. 安装 APK，打开「接入指南」并选择对应游戏版本（v0.115.0 对应 SpireAdvisor v1.9.0；v0.114.0 对应 v1.7.4）。
+2. 下载或导入角色模型，启动服务，等待「本机就绪」。
+3. 游戏 MOD 设置关闭「自动启停本地服务」，连接 `127.0.0.1:47800`，彻底退出游戏再重开。部分机型需要先开启游戏小窗。
+
+**[安卓独立版源码 ZIP](https://github.com/lib935059-create/SpireBox/releases/download/android-v2.1.2/SpireBox-2.1.2-Source.zip)** ｜ [SHA-256 校验文件](https://github.com/lib935059-create/SpireBox/releases/download/android-v2.1.2/SHA256SUMS.txt)
+
+## 旧版 Termux 工具箱（v1.3.7-beta）
+
+[下载旧版 spire-box.sh](https://raw.githubusercontent.com/lib935059-create/SpireBox/main/spire-box.sh) ｜ [查看源码](https://github.com/lib935059-create/SpireBox/blob/main/spire-box.sh)。下面的详细教程为 Termux 版说明；独立 APK 与 Termux 推理服务不可同时启动。
 
 独立 Termux 数字菜单，非 SpireAdvisor 官方安卓版本。免费分享，无需 Root、电脑常驻或付费 API。
 
@@ -221,9 +238,9 @@ GitHub 下载慢时，可通过浏览器或网盘下载当前兼容组合的原�
 
 ## 版本管理（v1.3）
 
-- 选择 **15** 查询 YuuLuo 两个项目的最新正式 Release，并查看本仓库的兼容清单。网络失败或限流会提示，不影响本地 AI。
+- 选择 **15** 查询 YuuLuo 两个项目的最新正式 Release，并查看安卓版仓库的兼容清单。网络失败或限流会提示，不影响本地 AI。
 - 选择 **19 → 1** 开启进入工具箱时的自动检查，默认关闭；只检查和提示，不进行无人值守的下载或安装。
-- 选择 **16** 前完全退出游戏，并选择 6 停止 AI。输入实际游戏版本，只会安装本仓库 [compatibility.json](https://github.com/lib935059-create/SpireBox/blob/main/compatibility.json) 中登记的组合。当前清单保留 v0.114.0 / v1.7.4 / v2.2，并新增 v0.115.0 / v1.9.0 / v2.2 兼容组合（已完成作者手机的升级与运行验收）。新上游版本需要维护者核对并更新清单后才能使用。不同版本协议、模型及词表不能仅凭版本号判断兼容性。
+- 选择 **16** 前完全退出游戏，并选择 6 停止 AI。输入实际游戏版本，只会安装安卓版仓库 [compatibility.json](https://github.com/lib935059-create/SpireBox/blob/main/compatibility.json) 中登记的组合。当前清单保留 v0.114.0 / v1.7.4 / v2.2，并新增 v0.115.0 / v1.9.0 / v2.2 兼容组合（已完成作者手机的升级与运行验收）。新上游版本需要维护者核对并更新清单后才能使用。不同版本协议、模型及词表不能仅凭版本号判断兼容性。
 - 新组合在独立临时目录下载，已安装/选定角色的权重 SHA-256 校验、MOD ZIP CRC 检查和服务端 --help 启动参数检查通过后才切换。旧目录保留；实际游戏推理仍需真机验证。若新组合无法运行，选择 18 回退并重新导入对应旧 MOD。
 - 选择 **17** 从仓库下载工具箱，检查 Shell 和内嵌 Python 语法，确认后替换已安装命令并保留备份。退出菜单后输入 `spire-box` 使用新版。v1.2 用户从旧菜单选择 14 更新，退出再输入 spire-box；v1.1 用户执行首页安装命令。已有环境及模型不需要重新部署。
 - 选择 **18** 可以回退已有的工具箱或成套推理环境备份。游戏内 MOD 仍需手动导入或切回旧版。备份位于 `~/.spire-toolbox/update-backups/`，会占用额外存储空间。
@@ -278,4 +295,5 @@ python "$HOME/install_toolbox_switch.py" --disable
 上游 [SpireAdvisor v1.9.0](https://github.com/YuuLuo/spire-advisor/releases/tag/v1.9.0) 保持 SpireNet v2.2 权重组合。初始安装仍使用旧组合；升级时先退出游戏并停止 AI，先选 17 更新工具箱，再选 16 输入实际游戏版本。已通过 SHA-256 的现有权重会复制到新目录，不重复下载。新版 MOD 下载增加 SHA-256 校验，旧组合维持 ZIP CRC 检查。服务端必须保留 Relay 使用的全部启动参数。游戏内关闭自动启停本地服务，地址保持 127.0.0.1:47800；新版自动托管探测的短超时不适合按需冷启动。旧 MOD 先禁用，再手动导入新版。
 
 2026-12-13 验收记录：维护者确认候选版 Shell / 内嵌 Python 语法检查通过，官方发布包哈希与清单一致，手机成套升级成功，更新后的安卓移植版可运行 AI，空闲释放及再次唤醒无异常。上述为单台设备的用户实测反馈；商店等细分场景、选项 18 回退和其他设备尚未独立复验。此次开放 beta 在线更新，保留旧组合，不宣称全设备兼容。
+
 
